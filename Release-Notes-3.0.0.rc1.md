@@ -13,7 +13,7 @@ there needs to be a new build.
 
 Pinning of packages are handled by the same configuration file and conda-build.
 This means that packages need not be pinned manually. For eg:
-```
+```yaml
 requirements:
   build:
     - gmp 6.1.*
@@ -22,13 +22,16 @@ requirements:
 ```
 can be replaced by
 
-```
+```yaml
 requirements:
   build:
     - gmp
 ```
 Note that `gmp` need not be in run requirements as `run_exports` feature of
 conda-build will add it automatically.
+
+**WARNING**: `run_exports` are not added to packages yet. These will be added
+with the use of 3.0.0.rc1 before 3.0.0 is released
 
 When there's a new ABI version of `gmp` (say 7.0), then `conda-forge-pinning`
 will be updated. A rerendering of a package using `gmp` will change. Therefore
