@@ -36,21 +36,42 @@ to check that a recipe needs to be rebuilt for updated pinnings, you only need
 to check if the package needs a rerender.
 
 conda-build-all's build matrices is removed in conda-smithy=3. To get a build
-matrix, create a `conda_build_config.yaml` file inside `recipe` folder, which
-will give you 2 builds and you can use the selector `VTK_WITH_OSMESA
+matrix, create a `conda_build_config.yaml` file inside `recipe` folder.
+For example following will give you 2 builds and you can use the selector
+`vtk_with_osmesa` in the `meta.yaml`
 
 ```yaml
-VTK_WITH_OSMESA:
+vtk_with_osmesa:
   - False
   - True
 ```
 
-#652
+#690, #676, #652, #664, #656, #655, #625
 
-- conda-forge-build-setup is replaced by conda-forge-ci-setup - #681, #677
-- change LICENSE to LICENSE.txt in feedstocks - #684
+- Drop the `--no-git-repo` option - #659
+- Add feedstock PR/issue templates and contribution guidance - #598
 - Use Travis-CI API 3 - #679
+- Use new shields.io badges in the readme - #685, #583
+- API for github team updates - #565
+- conda-forge-build-setup is replaced by conda-forge-ci-setup - #681, #677
+- Move content from `ci_support` to `.circleci` - #620
+- Rename `build_artefacts` to `build_artifacts` - #638
+- Mount directories in `conda` user's home - #635
+- Hide AppVeyor config file in feedstocks - #619
 - Linter error if recipes are added to `recipes/example` - #686
 - Linter error if recipe exists in bioconda - #649
+- Linter error if version doesn't match conda spec - #673
+- Linter error if noarch python doesn't use pip - #669
+- Linter error instead of crashing when requirements has unexpected keys - #554
+- Change LICENSE to LICENSE.txt in feedstocks - #684
+- Bump license year to 2018 - #639, #636
 
-
+Contributors
+- @CJ-Wright
+- @dougalsutherland
+- @epruesse
+- @isuruf
+- @jakirkham
+- @jschueller
+- @msarahan
+- @ocefpaf
