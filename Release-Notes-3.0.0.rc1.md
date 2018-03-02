@@ -7,7 +7,7 @@ and output configuration files for each job and save them in `.ci_support` file.
 For example there's a output configuration file for each OS, each python version, 
 etc.
 
-These output configuration files are stripped to variables that are used in the build
+These output configuration files are stripped to options that are used in the build
 and therefore a change in the config files in `.ci_support` folder implies that
 there needs to be a new build.
 
@@ -30,7 +30,7 @@ requirements:
 Note that `gmp` need not be in run requirements as `run_exports` feature of
 conda-build will add it automatically.
 
-When there's a new ABI version of `gmp` (say 7.0), then the conda-forge-pinning
+When there's a new ABI version of `gmp` (say 7.0), then `conda-forge-pinning`
 will be updated. A rerendering of a package using `gmp` will change. Therefore
 to check that a recipe needs to be rebuilt for updated pinnings, you only need
 to check if the package needs a rerender.
@@ -46,8 +46,7 @@ vtk_with_osmesa:
   - True
 ```
 
-#690, #676, #652, #664, #656, #655, #625
-
+- conda-build=3 update - #690, #676, #652, #664, #656, #655, #625
 - Drop the `--no-git-repo` option - #659
 - Add feedstock PR/issue templates and contribution guidance - #598
 - Use Travis-CI API 3 - #679
