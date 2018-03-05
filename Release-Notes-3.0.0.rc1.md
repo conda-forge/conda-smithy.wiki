@@ -50,6 +50,7 @@ vtk_with_osmesa:
 ```
 
 - conda-build=3 update - #690, #676, #652, #664, #656, #655, #625
+- Drop `conda-forge.yml`'s matrix option - #625
 - Drop the `--no-git-repo` option - #659
 - Add feedstock PR/issue templates and contribution guidance - #598
 - Use Travis-CI API 3 - #679
