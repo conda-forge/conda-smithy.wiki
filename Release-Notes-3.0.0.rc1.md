@@ -1,4 +1,4 @@
-Conda-smithy 3.0.0.rc1 switches to conda-build=3. In conda-smithy 3.0.0, we use
+Conda-smithy 3.0.0 switches to conda-build=3. In conda-smithy 3.0.0, we use
 a central configuration file from `conda-forge-pinning` for the build matrices
 and versions of specific packages.
 
@@ -31,7 +31,7 @@ Note that `gmp` need not be in run requirements as `run_exports` feature of
 conda-build will add it automatically.
 
 **WARNING**: `run_exports` are not added to packages yet. These will be added
-with the use of 3.0.0.rc1 before 3.0.0 is released
+with the use of 3.0.0 after 3.0.0 is released.
 
 When there's a new ABI version of `gmp` (say 7.0), then `conda-forge-pinning`
 will be updated. A rerendering of a package using `gmp` will change. Therefore
@@ -48,6 +48,12 @@ vtk_with_osmesa:
   - False
   - True
 ```
+
+Using Anaconda 5 compilers: Although conda-build=3 gives the ability to use
+Anaconda 5 compilers, they should be used only on Windows as packages built
+with them are incompatible with conda-forge packages built using the CI compilers.
+All the packages in conda-forge needs to be rebuilt using the compilers and
+released simultaneously to avoid package incompatibility.
 
 - conda-build=3 update - #690, #676, #652, #664, #656, #655, #625
 - Drop `conda-forge.yml`'s matrix option - #625
